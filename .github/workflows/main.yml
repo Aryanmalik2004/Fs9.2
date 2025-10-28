@@ -1,0 +1,37 @@
+# Name of your workflow
+name: React CI/CD Pipeline
+
+# This workflow runs on any push to the 'main' branch
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  # This job will build and test your app
+  build-and-test:
+    # Run on the latest Ubuntu version
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Check out your repository code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Set up Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18' # Match the version you use
+
+      # 3. Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # 4. Run tests
+      # (Create React App includes this command by default)
+      - name: Run tests
+        run: npm test
+
+      # 5. Build the production version of your app
+      - name: Build project
+        run: npm run build
